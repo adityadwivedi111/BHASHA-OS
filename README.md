@@ -33,6 +33,12 @@ With empty `.env` files the app runs in demo mode.
 4. Copy the web config into `frontend/.env`.
 5. Set `FIREBASE_PROJECT_ID` in `backend/.env`. Download a service-account key, keep it outside the repo and export `GOOGLE_APPLICATION_CREDENTIALS`.
 
+## Gemini (optional)
+
+Put a Google AI Studio key in `backend/.env` as `GEMINI_API_KEY`. So far only the language-model adapter exists, and no screen uses it yet. It has not been run against the real service.
+
+On the free tier Google may use and human-review inputs and outputs, and its terms say not to send sensitive or personal information. The API terms also require users to be 18+ and bar apps likely to be accessed by under-18s. Check the current terms before using real documents or opening the app to students.
+
 ## Tests
 
 `cd backend && python -m pytest`

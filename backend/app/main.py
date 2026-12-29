@@ -6,11 +6,17 @@ from starlette.exceptions import HTTPException
 from .api.routes import router
 from .core.config import get_settings
 from .core.responses import fail
+from .providers import base as providers
+from .providers.gemini import GeminiLanguageModel
+
+settings = get_settings()
+if settings.gemini_api_key:
+    providers.register("language_model", GeminiLanguageModel(settings.gemini_api_key, settings.gemini_model))
 
 app = FastAPI(title="BHASHA OS API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=get_settings().cors_origin_list,
+    allow_origins=settings.cors_origin_list,
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
