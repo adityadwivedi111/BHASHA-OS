@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { lazy, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
@@ -6,9 +6,12 @@ import './index.css'
 import AppLayout from './components/AppLayout'
 import { AppProvider, useApp } from './context/AppContext'
 import { Landing, Login, Onboarding } from './pages/Public'
-import Assistant from './pages/Assistant'
-import Tasks from './pages/Tasks'
-import { Business, Dashboard, Documents, HistoryPage, SettingsPage } from './pages/Workspace'
+import { Business, HistoryPage, SettingsPage } from './pages/Workspace'
+
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Assistant = lazy(() => import('./pages/Assistant'))
+const Documents = lazy(() => import('./pages/Documents'))
+const Tasks = lazy(() => import('./pages/Tasks'))
 
 function Protected({ children }) {
   const { authReady, signedIn } = useApp()

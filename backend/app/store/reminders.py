@@ -25,6 +25,15 @@ class FirestoreReminders:
         docs = self._col.where(filter=firestore.FieldFilter("uid", "==", uid)).stream()
         return sorted((public(d.to_dict()) for d in docs), key=lambda r: r["scheduledAt"])
 
+    def update(self, uid: str, reminder_id: str, title: str, scheduled_at: datetime) -> dict | None:
+        ref = self._col.document(reminder_id)
+        snapshot = ref.get()
+        if not snapshot.exists or snapshot.to_dict()["uid"] != uid:
+            return None
+        changes = {"title": title, "scheduledAt": scheduled_at}
+        ref.update(changes)
+        return public({**snapshot.to_dict(), **changes})
+
     def delete(self, uid: str, reminder_id: str) -> bool:
         ref = self._col.document(reminder_id)
         snapshot = ref.get()

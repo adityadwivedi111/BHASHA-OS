@@ -7,13 +7,21 @@ import { STRINGS } from '../lib/i18n'
 const AppContext = createContext(null)
 export const useApp = () => useContext(AppContext)
 
-const DEFAULTS = { language: 'en', mode: 'citizen', theme: 'dark' }
+const DEFAULTS = { language: 'en', mode: 'citizen', theme: 'dark', speakReplies: true }
+const EMPTY_CHAT = { log: [], pending: [], proposal: null }
+
+export function useTr() {
+  const { prefs } = useApp()
+  return (en, hi) => (prefs.language === 'hi' ? hi : en)
+}
 
 export function AppProvider({ children }) {
   const [prefs, setPrefs] = useState(() => ({ ...DEFAULTS, ...load('prefs', {}) }))
   const [user, setUser] = useState(null)
   const [demo, setDemo] = useState(() => load('demo', false))
   const [authReady, setAuthReady] = useState(!firebaseConfigured)
+  // Held in memory only: survives navigation, never written to storage.
+  const [chat, setChat] = useState(EMPTY_CHAT)
 
   useEffect(() => {
     save('prefs', prefs)
@@ -23,7 +31,10 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     if (!auth) return
+    let previous
     return onAuthStateChanged(auth, (next) => {
+      if (previous !== undefined && previous !== next?.uid) setChat(EMPTY_CHAT)
+      previous = next?.uid
       setUser(next)
       setAuthReady(true)
       // A signed-in account is never also in demo mode.
@@ -36,6 +47,8 @@ export function AppProvider({ children }) {
     setPrefs: (patch) => setPrefs((p) => ({ ...p, ...patch })),
     t: (key) => STRINGS[prefs.language]?.[key] ?? STRINGS.en[key],
     user,
+    chat,
+    setChat,
     demo: demo && !user,
     authReady,
     signedIn: Boolean(user) || demo,
@@ -43,6 +56,7 @@ export function AppProvider({ children }) {
     signIn: (email, password) => signInWithEmailAndPassword(auth, email, password),
     register: (email, password) => createUserWithEmailAndPassword(auth, email, password),
     leave: async () => {
+      setChat(EMPTY_CHAT)
       setDemo(false)
       save('demo', false)
       if (auth?.currentUser) await signOut(auth)

@@ -4,6 +4,8 @@ export const LANGUAGES = [
   { code: 'hi', label: 'हिन्दी' },
 ]
 
+export const SPEECH_LOCALE = { en: 'en-IN', hi: 'hi-IN' }
+
 export const MODES = [
   { id: 'student', en: 'Student', hi: 'विद्यार्थी', hintEn: 'Assignments, notes and letters', hintHi: 'असाइनमेंट, नोट्स और पत्र' },
   { id: 'citizen', en: 'Citizen', hi: 'नागरिक', hintEn: 'Bills, notices and forms', hintHi: 'बिल, सूचनाएँ और फ़ॉर्म' },

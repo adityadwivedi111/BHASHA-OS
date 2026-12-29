@@ -86,6 +86,23 @@ def list_reminders(user: dict = Depends(current_user), store=Depends(reminder_st
         raise HTTPException(502, "Reminders could not be loaded.")
 
 
+@router.put("/reminders/{reminder_id}")
+def update_reminder(reminder_id: UUID, body: ReminderInput, user: dict = Depends(current_user), store=Depends(reminder_store)):
+    try:
+        when = body.scheduled_at()
+    except ValueError:
+        raise HTTPException(422, "That date does not exist.")
+    if when <= datetime.now(timezone.utc):
+        raise HTTPException(422, "That time has already passed.")
+    try:
+        record = store.update(user["uid"], str(reminder_id), body.title, when)
+    except Exception:
+        raise HTTPException(502, "The reminder could not be saved.")
+    if record is None:
+        raise HTTPException(404, "Reminder not found.")
+    return ok(record)
+
+
 @router.delete("/reminders/{reminder_id}")
 def delete_reminder(reminder_id: UUID, user: dict = Depends(current_user), store=Depends(reminder_store)):
     try:

@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Briefcase, FileText, History, Home, ListChecks, LogOut, Menu, MessageCircle, PanelLeftClose, PanelLeftOpen, Settings, X } from 'lucide-react'
-import { useApp } from '../context/AppContext'
+import { useApp, useTr } from '../context/AppContext'
 import { load, save } from '../lib/storage'
 
 const NAV = [
@@ -23,16 +23,17 @@ export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(() => load('collapsed', false))
   const [more, setMore] = useState(false)
   const { pathname } = useLocation()
+  const tr = useTr()
   const navigate = useNavigate()
 
   const toggle = () => { setCollapsed(!collapsed); save('collapsed', !collapsed) }
   const exit = async () => { await leave(); navigate('/') }
-  const exitLabel = demo ? 'Exit demo' : 'Sign out'
+  const exitLabel = demo ? tr('Exit demo', 'डेमो से बाहर') : tr('Sign out', 'साइन आउट')
 
   return (
     <div className="flex min-h-dvh">
       <aside className={`sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-surface p-3 md:flex ${collapsed ? 'w-[4.5rem]' : 'w-60'}`}>
-        <button className="mb-4 flex min-h-11 items-center gap-3 px-3 text-muted" onClick={toggle} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed}>
+        <button className="mb-4 flex min-h-11 items-center gap-3 px-3 text-muted" onClick={toggle} aria-label={collapsed ? tr('Expand sidebar', 'साइडबार खोलें') : tr('Collapse sidebar', 'साइडबार बंद करें')} aria-expanded={!collapsed}>
           {collapsed ? <PanelLeftOpen size={20} /> : <><PanelLeftClose size={20} /><span className="font-bold tracking-wide text-ink">BHASHA OS</span></>}
         </button>
         <nav className="flex flex-1 flex-col gap-1">
@@ -50,11 +51,13 @@ export default function AppLayout() {
       <div className="min-w-0 flex-1 pb-20 md:pb-0">
         {demo && (
           <div role="status" className="border-b border-line px-4 py-2 text-center text-xs font-medium text-warn">
-            DEMO MODE: no account. Nothing is saved to the cloud.
+            {tr('DEMO MODE: no account. Records stay in this browser.', 'डेमो मोड: कोई खाता नहीं। रिकॉर्ड इसी ब्राउज़र में रहते हैं।')}
           </div>
         )}
         <motion.main key={pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-5xl p-4 md:p-8">
-          <Outlet />
+          <Suspense fallback={<p role="status" className="text-muted">{tr('Loading…', 'लोड हो रहा है…')}</p>}>
+            <Outlet />
+          </Suspense>
         </motion.main>
       </div>
 

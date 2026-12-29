@@ -1,7 +1,9 @@
 # BHASHA OS
 
-Voice-first multilingual action layer. **Status: foundation plus a typed reminder journey** (instruction → proposal → confirm → saved).
-Voice, documents, tasks, business records and alerts are not implemented yet.
+Voice-first multilingual action layer. **Status: Phase 2 (frontend) done.** Works: dashboard, assistant (voice or text → proposal → confirm → saved), reminders, tasks and notes, document preview with a labelled sample.
+Not built: reading your own documents, business records, saved history, alerts, offline sync.
+
+Voice uses the browser's Web Speech API (try Chrome or Edge, on `localhost` or HTTPS). The browser may send audio to its provider. Hindi speech output depends on installed voices.
 
 ## Run locally
 
@@ -60,7 +62,9 @@ firestore.rules
 | POST | /api/assistant/message | ID token (or guest if enabled) | a proposal or a question; saves nothing |
 | POST | /api/assistant/execute | ID token | saves a confirmed reminder |
 | GET | /api/reminders | ID token | the caller's reminders |
-| DELETE | /api/reminders/{id} | ID token | deletes the caller's reminder |
+| PUT, DELETE | /api/reminders/{id} | ID token | edits or deletes the caller's reminder |
+| GET, POST | /api/tasks, /api/notes | ID token | lists or creates records |
+| PUT, DELETE | /api/tasks/{id}, /api/notes/{id} | ID token | edits or deletes the caller's record |
 
 ## Not yet verified
 
