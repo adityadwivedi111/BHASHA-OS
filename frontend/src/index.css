@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+/* Design tokens: navy surfaces, soft white text, one blue and one cyan accent. */
+@theme {
+  --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --color-bg: #0b1020;
+  --color-surface: #121a2e;
+  --color-raised: #19233b;
+  --color-line: #26324f;
+  --color-ink: #e8ecf6;
+  --color-muted: #9aa6c0;
+  --color-accent: #3b82f6;
+  --color-cyan: #22d3ee;
+  --color-warn: #fbbf24;
+}
+
+:root[data-theme='light'] {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-raised: #eaeff8;
+  --color-line: #d5ddec;
+  --color-ink: #131a2b;
+  --color-muted: #525e78;
+  --color-accent: #1d4ed8;
+  --color-cyan: #0e7490;
+  --color-warn: #92400e;
+}
+
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+
+@layer components {
+  .panel { @apply rounded-xl border border-line bg-surface p-5 shadow-sm; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-raised px-4 text-sm font-medium transition hover:border-accent disabled:opacity-50; }
+  .btn-primary { @apply border-transparent bg-blue-600 text-white hover:bg-blue-500; }
+  .field { @apply min-h-11 w-full rounded-lg border border-line bg-bg px-3 text-sm text-ink; }
+}
