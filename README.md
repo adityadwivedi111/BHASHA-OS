@@ -1,7 +1,7 @@
 # BHASHA OS
 
-Voice-first multilingual action layer. **Status: Phase 1 (foundation) of 6.**
-Voice, AI, documents and records are not implemented yet.
+Voice-first multilingual action layer. **Status: foundation plus a typed reminder journey** (instruction → proposal → confirm → saved).
+Voice, documents, tasks, business records and alerts are not implemented yet.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ With empty `.env` files the app runs in demo mode.
 
 ## Gemini (optional)
 
-Put a Google AI Studio key in `backend/.env` as `GEMINI_API_KEY`. So far only the language-model adapter exists, and no screen uses it yet. It has not been run against the real service.
+Put a Google AI Studio key in `backend/.env` as `GEMINI_API_KEY`. The Assistant screen uses it to read reminder requests. It has not been run against the real service. To try it without Firebase, also set `ALLOW_GUEST_AI=true` (local testing only). Reminders then stay in the browser.
 
 On the free tier Google may use and human-review inputs and outputs, and its terms say not to send sensitive or personal information. The API terms also require users to be 18+ and bar apps likely to be accessed by under-18s. Check the current terms before using real documents or opening the app to students.
 
@@ -57,7 +57,11 @@ firestore.rules
 |---|---|---|---|
 | GET | /api/health | none | server status and which AI capabilities are configured |
 | GET | /api/me | Firebase ID token | uid and email of the caller |
+| POST | /api/assistant/message | ID token (or guest if enabled) | a proposal or a question; saves nothing |
+| POST | /api/assistant/execute | ID token | saves a confirmed reminder |
+| GET | /api/reminders | ID token | the caller's reminders |
+| DELETE | /api/reminders/{id} | ID token | deletes the caller's reminder |
 
 ## Not yet verified
 
-Firebase sign-in against a real project, and `firestore.rules` against the emulator.
+Real Gemini calls, real Firestore reads and writes, Firebase sign-in, and `firestore.rules` against the emulator.

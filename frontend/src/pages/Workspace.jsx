@@ -64,19 +64,9 @@ export function Dashboard() {
   )
 }
 
-export function Assistant() {
-  const { t } = useApp()
-  return <><Title>{t('assistant')}</Title><EmptyState icon={MessageCircle} title="No conversations yet" phase="3">Voice and text conversations, and actions you confirm before they run, will appear here.</EmptyState></>
-}
-
 export function Documents() {
   const { t } = useApp()
   return <><Title>{t('documents')}</Title><EmptyState icon={FileText} title="No documents yet" phase="4">Upload a PDF or photo to get an explanation, key dates and amounts. Nothing can be uploaded yet.</EmptyState></>
-}
-
-export function Tasks() {
-  const { t } = useApp()
-  return <><Title>{t('tasks')}</Title><EmptyState icon={ListChecks} title="No tasks or reminders" phase="4">Tasks, reminders and notes you approve will be listed here.</EmptyState></>
 }
 
 export function Business() {

@@ -14,6 +14,7 @@ def health(settings: Settings = Depends(get_settings)):
         "status": "up",
         "auth_configured": bool(settings.firebase_project_id),
         "capabilities": providers.status(),
+        "guest_ai": settings.allow_guest_ai,
     })
 
 

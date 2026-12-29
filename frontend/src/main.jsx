@@ -6,7 +6,9 @@ import './index.css'
 import AppLayout from './components/AppLayout'
 import { AppProvider, useApp } from './context/AppContext'
 import { Landing, Login, Onboarding } from './pages/Public'
-import { Assistant, Business, Dashboard, Documents, HistoryPage, SettingsPage, Tasks } from './pages/Workspace'
+import Assistant from './pages/Assistant'
+import Tasks from './pages/Tasks'
+import { Business, Dashboard, Documents, HistoryPage, SettingsPage } from './pages/Workspace'
 
 function Protected({ children }) {
   const { authReady, signedIn } = useApp()

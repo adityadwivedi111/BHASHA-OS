@@ -3,6 +3,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.exceptions import HTTPException
 
+from .api.assistant import router as assistant_router
 from .api.routes import router
 from .core.config import get_settings
 from .core.responses import fail
@@ -21,6 +22,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(router)
+app.include_router(assistant_router)
 
 
 @app.exception_handler(HTTPException)
