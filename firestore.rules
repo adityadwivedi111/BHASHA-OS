@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function ownsExisting() { return signedIn() && resource.data.uid == request.auth.uid; }
+    function ownsIncoming() { return signedIn() && request.resource.data.uid == request.auth.uid; }
+
+    match /users/{userId} {
+      allow read, write: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Each record carries its owner's uid, which can never be reassigned.
+    // Queries must filter on uid, or Firestore rejects them.
+    match /{collection}/{docId} {
+      function isUserData() {
+        return collection in ['conversations', 'messages', 'tasks', 'reminders', 'notes', 'documents', 'businessRecords'];
+      }
+      allow read, delete: if isUserData() && ownsExisting();
+      allow create: if isUserData() && ownsIncoming();
+      allow update: if isUserData() && ownsExisting() && ownsIncoming();
+    }
+    // Anything not matched above is denied.
+  }
+}
